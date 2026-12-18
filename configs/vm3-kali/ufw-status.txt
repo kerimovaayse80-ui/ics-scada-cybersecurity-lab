@@ -1,0 +1,12 @@
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp on eth0             ALLOW IN    Anywhere                   # SSH Mgmt only
+22/tcp on eth1             DENY IN     Anywhere                   # Block OT SSH
+22/tcp (v6) on eth0        ALLOW IN    Anywhere (v6)              # SSH Mgmt only
+22/tcp (v6) on eth1        DENY IN     Anywhere (v6)              # Block OT SSH
+

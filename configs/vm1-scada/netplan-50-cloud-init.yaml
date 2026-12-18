@@ -1,0 +1,15 @@
+network:
+  version: 2
+  ethernets:
+    mgmt-nic:
+      match:
+        macaddress: "08:00:27:aa:10:01"
+      dhcp4: true
+      dhcp4-overrides:
+        route-metric: 100
+    ot-nic:
+      match:
+        macaddress: "08:00:27:aa:10:02"
+      addresses:
+      - "10.10.50.10/24"
+      dhcp4: false

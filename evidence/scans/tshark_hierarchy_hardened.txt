@@ -1,0 +1,12 @@
+
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+frame                                    frames:67 bytes:5082
+  eth                                    frames:67 bytes:5082
+    ip                                   frames:67 bytes:5082
+      tcp                                frames:67 bytes:5082
+        mbtcp                            frames:44 bytes:3564
+          modbus                         frames:44 bytes:3564
+===================================================================

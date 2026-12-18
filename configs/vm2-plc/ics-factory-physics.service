@@ -1,0 +1,15 @@
+[Unit]
+Description=ICS Simulated Factory Thermal & Pressure Physics Plant
+After=network.target openplc.service
+Wants=openplc.service
+
+[Service]
+Type=simple
+ExecStart=/opt/ics_factory/venv/bin/python /opt/ics_factory/factory_physics.py
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

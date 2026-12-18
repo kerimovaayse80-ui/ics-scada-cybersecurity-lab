@@ -1,0 +1,109 @@
+PROGRAM FactoryControl
+  VAR
+    MOTOR_CMD AT %QX0.0 : BOOL;
+    MOTOR_RUNNING AT %QX0.1 : BOOL;
+    FAN_MANUAL_CMD AT %QX0.2 : BOOL;
+    COOLING_FAN_ON AT %QX0.3 : BOOL;
+    ESTOP_CMD AT %QX0.4 : BOOL;
+    ALARM_HIGH_TEMP AT %QX0.5 : BOOL;
+    ALARM_HIGH_PRES AT %QX0.6 : BOOL;
+    ALARM_EMERGENCY AT %QX0.7 : BOOL;
+    ALARM_RESET_CMD AT %QX1.0 : BOOL;
+    TEMP_SENSOR AT %QW0 : INT;
+    PRESS_SENSOR AT %QW1 : INT;
+    MOTOR_RPM AT %QW2 : INT;
+    SYSTEM_STATE AT %QW3 : INT;
+    TEMP_SETPOINT AT %QW4 : INT;
+    PRESS_LIMIT AT %QW5 : INT;
+    FAN_SPEED_PCT AT %QW6 : INT;
+    HEARTBEAT_CNT AT %QW7 : INT;
+  END_VAR
+  VAR
+    INIT_DONE       : BOOL := FALSE;
+    CRIT_TEMP       : INT  := 950;
+    WARN_TEMP       : INT  := 800;
+    CRIT_PRESS      : INT  := 2600;
+  END_VAR
+
+  (* 1. One-time default initialization if registers are zero *)
+  IF NOT INIT_DONE THEN
+    IF TEMP_SETPOINT <= 0 THEN
+      TEMP_SETPOINT := 650;
+    END_IF;
+    IF PRESS_LIMIT <= 0 THEN
+      PRESS_LIMIT := 2200;
+    END_IF;
+    IF TEMP_SENSOR <= 0 THEN
+      TEMP_SENSOR := 250;
+    END_IF;
+    IF PRESS_SENSOR <= 0 THEN
+      PRESS_SENSOR := 1013;
+    END_IF;
+    INIT_DONE := TRUE;
+  END_IF;
+
+  (* 2. Increment PLC scan heartbeat *)
+  IF HEARTBEAT_CNT >= 30000 THEN
+    HEARTBEAT_CNT := 0;
+  ELSE
+    HEARTBEAT_CNT := HEARTBEAT_CNT + 1;
+  END_IF;
+
+  (* 3. Evaluate Process Warning Alarms *)
+  ALARM_HIGH_TEMP := (TEMP_SENSOR >= WARN_TEMP);
+  ALARM_HIGH_PRES := (PRESS_SENSOR >= PRESS_LIMIT);
+
+  (* 4. Safety Interlock / Emergency Trip Latch *)
+  IF ESTOP_CMD OR (TEMP_SENSOR >= CRIT_TEMP) OR (PRESS_SENSOR >= CRIT_PRESS) THEN
+    ALARM_EMERGENCY := TRUE;
+    MOTOR_CMD := FALSE;
+  END_IF;
+
+  (* 5. Operator Alarm Reset - only allowed when conditions are safe and E-Stop released *)
+  IF ALARM_RESET_CMD THEN
+    IF (NOT ESTOP_CMD) AND (TEMP_SENSOR < WARN_TEMP) AND (PRESS_SENSOR < PRESS_LIMIT) THEN
+      ALARM_EMERGENCY := FALSE;
+    END_IF;
+    ALARM_RESET_CMD := FALSE;
+  END_IF;
+
+  (* 6. Motor Actuator Control *)
+  IF ALARM_EMERGENCY OR ESTOP_CMD THEN
+    MOTOR_RUNNING := FALSE;
+  ELSE
+    MOTOR_RUNNING := MOTOR_CMD;
+  END_IF;
+
+  (* 7. Cooling Fan Control (Emergency Override > Manual Override > Auto Hysteresis) *)
+  IF ALARM_EMERGENCY OR ALARM_HIGH_TEMP THEN
+    COOLING_FAN_ON := TRUE;
+    FAN_SPEED_PCT := 100;
+  ELSIF FAN_MANUAL_CMD THEN
+    COOLING_FAN_ON := TRUE;
+    FAN_SPEED_PCT := 85;
+  ELSIF TEMP_SENSOR >= TEMP_SETPOINT THEN
+    COOLING_FAN_ON := TRUE;
+    FAN_SPEED_PCT := 70;
+  ELSIF TEMP_SENSOR <= (TEMP_SETPOINT - 50) THEN
+    COOLING_FAN_ON := FALSE;
+    FAN_SPEED_PCT := 0;
+  END_IF;
+
+  (* 8. System Operating State Code *)
+  IF ALARM_EMERGENCY THEN
+    SYSTEM_STATE := 3;
+  ELSIF ALARM_HIGH_TEMP OR ALARM_HIGH_PRES THEN
+    SYSTEM_STATE := 2;
+  ELSIF MOTOR_RUNNING THEN
+    SYSTEM_STATE := 1;
+  ELSE
+    SYSTEM_STATE := 0;
+  END_IF;
+END_PROGRAM
+
+CONFIGURATION Config0
+  RESOURCE Res0 ON PLC
+    TASK task0(INTERVAL := T#50ms, PRIORITY := 0);
+    PROGRAM instance0 WITH task0 : FactoryControl;
+  END_RESOURCE
+END_CONFIGURATION

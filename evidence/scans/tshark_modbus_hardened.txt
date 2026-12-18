@@ -1,0 +1,17 @@
+    1   0.000000  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   107; Unit:   1, Func:   3: Read Holding Registers
+    2   0.004539  10.10.50.20 → 10.10.50.10  Modbus/TCP 91 Response: Trans:   107; Unit:   1, Func:   3: Read Holding Registers
+    4   0.042492  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   108; Unit:   1, Func:   1: Read Coils
+    5   0.050325  10.10.50.20 → 10.10.50.10  Modbus/TCP 77 Response: Trans:   108; Unit:   1, Func:   1: Read Coils
+    7   1.006248  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   109; Unit:   1, Func:   3: Read Holding Registers
+    8   1.009585  10.10.50.20 → 10.10.50.10  Modbus/TCP 91 Response: Trans:   109; Unit:   1, Func:   3: Read Holding Registers
+   10   1.040731  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   110; Unit:   1, Func:   1: Read Coils
+   11   1.045261  10.10.50.20 → 10.10.50.10  Modbus/TCP 77 Response: Trans:   110; Unit:   1, Func:   1: Read Coils
+   13   2.009528  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   111; Unit:   1, Func:   3: Read Holding Registers
+   14   2.012226  10.10.50.20 → 10.10.50.10  Modbus/TCP 91 Response: Trans:   111; Unit:   1, Func:   3: Read Holding Registers
+   16   2.027872  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   112; Unit:   1, Func:   1: Read Coils
+   17   2.031168  10.10.50.20 → 10.10.50.10  Modbus/TCP 77 Response: Trans:   112; Unit:   1, Func:   1: Read Coils
+   19   3.015167  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   113; Unit:   1, Func:   3: Read Holding Registers
+   20   3.020386  10.10.50.20 → 10.10.50.10  Modbus/TCP 91 Response: Trans:   113; Unit:   1, Func:   3: Read Holding Registers
+   22   3.040570  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   114; Unit:   1, Func:   1: Read Coils
+   23   3.044447  10.10.50.20 → 10.10.50.10  Modbus/TCP 77 Response: Trans:   114; Unit:   1, Func:   1: Read Coils
+   25   4.018887  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   115; Unit:   1, Func:   3: Read Holding Registers

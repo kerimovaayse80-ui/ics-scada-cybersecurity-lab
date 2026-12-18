@@ -1,0 +1,41 @@
+{
+  "phase": "hardened",
+  "timestamp_utc": "2026-12-15T16:29:46.695079+00:00",
+  "source_host": "ics-kali-vm (10.10.50.30)",
+  "checks": {
+    "plc_modbus_502_tcp": {
+      "reachable": false,
+      "latency_ms": 3005.3,
+      "detail": "Timeout (filtered by firewall)"
+    },
+    "plc_modbus_502_read": {
+      "accessible": false,
+      "detail": "Modbus TCP connection blocked/unreachable"
+    },
+    "plc_openplc_ui_8080": {
+      "reachable": false,
+      "status_code": null,
+      "detail": "Blocked/Unreachable: <urlopen error timed out>"
+    },
+    "scada_nodered_1880_ui": {
+      "reachable": false,
+      "status_code": null,
+      "detail": "Blocked/Unreachable: <urlopen error timed out>"
+    },
+    "scada_nodered_1880_api": {
+      "reachable": false,
+      "status_code": null,
+      "detail": "Blocked/Unreachable: <urlopen error timed out>"
+    },
+    "plc_ssh_22_ot": {
+      "reachable": false,
+      "latency_ms": 3006.3,
+      "detail": "Timeout (filtered by firewall)"
+    },
+    "scada_ssh_22_ot": {
+      "reachable": false,
+      "latency_ms": 3004.3,
+      "detail": "Timeout (filtered by firewall)"
+    }
+  }
+}

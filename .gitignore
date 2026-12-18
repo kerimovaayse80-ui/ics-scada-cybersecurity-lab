@@ -1,0 +1,31 @@
+# Python & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.docx
+~$*.pptx
+.vscode/
+
+# Secrets, private keys & local caches (never commit)
+*.key
+*.pem
+*credentials*.json
+.env
+.env.*
+
+# Virtual Machine disk images & ISOs (stored externally)
+*.iso
+*.ova
+*.ovf
+*.vdi
+*.vmdk
+*.raw
+*.7z
+*.tar.xz

@@ -1,0 +1,73 @@
+{
+  "timestamp_utc": "2026-12-15T16:51:08.816068+00:00",
+  "passed": 11,
+  "total": 11,
+  "tests": [
+    {
+      "id": "T01",
+      "name": "VirtualBox 3-VM Inventory & State",
+      "passed": true,
+      "detail": "Registered=3, Running=['ics-kali-vm', 'ics-plc-vm', 'ics-scada-vm']"
+    },
+    {
+      "id": "T02",
+      "name": "Isolated OT Subnet Static IPs (10.10.50.0/24)",
+      "passed": true,
+      "detail": "{\"ics-scada-vm\": true, \"ics-plc-vm\": true, \"ics-kali-vm\": true}"
+    },
+    {
+      "id": "T03",
+      "name": "All Services, OpenPLC, Node-RED, Wireshark/Nmap & UFW Active",
+      "passed": true,
+      "detail": "VM1=0, VM2=0, VM3=0"
+    },
+    {
+      "id": "T04",
+      "name": "SCADA HTTPS TLS + Credential Authentication",
+      "passed": true,
+      "detail": "Unauthenticated HTTP=401 (expect 401), Authenticated HTTP=200 (expect 200)"
+    },
+    {
+      "id": "T05",
+      "name": "Live SCADA <-> OpenPLC Modbus TCP Telemetry",
+      "passed": true,
+      "detail": "Heartbeat 4665 -> 4705, Temp=48.8C, Press=188.5kPa"
+    },
+    {
+      "id": "T06",
+      "name": "SCADA Motor Start & Simulated Factory Physics",
+      "passed": true,
+      "detail": "Motor=True, RPM=2389, Temp=55.4C, Press=195.7kPa"
+    },
+    {
+      "id": "T07",
+      "name": "Cooling Fan Manual Override Control",
+      "passed": true,
+      "detail": "Fan=True, FanSpeed=85%"
+    },
+    {
+      "id": "T08",
+      "name": "Emergency Stop (E-STOP) Safety Interlock & Forced 100% Cooling",
+      "passed": true,
+      "detail": "Emergency=True, Motor=False, Fan=100%, State=3"
+    },
+    {
+      "id": "T09",
+      "name": "Safe E-Stop Release, Alarm Reset & Plant Recovery",
+      "passed": true,
+      "detail": "Emergency=False, Motor=True, State=1"
+    },
+    {
+      "id": "T10",
+      "name": "Zero-Trust OT Firewall Blocking Unauthorized Kali Probes",
+      "passed": true,
+      "detail": "502_blocked=True, 8080_blocked=True, 1880_blocked=True"
+    },
+    {
+      "id": "T11",
+      "name": "ICS IDS Firewall Intrusion Alert Detection on VM2",
+      "passed": true,
+      "detail": "Recorded 78 FW_INTRUSION_BLOCK alerts in /var/log/ics_ids_alerts.jsonl"
+    }
+  ]
+}

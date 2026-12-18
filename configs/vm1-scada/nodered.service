@@ -1,0 +1,18 @@
+[Unit]
+Description=ICS SCADA Node-RED Server
+After=network.target
+
+[Service]
+Type=simple
+User=icsadmin
+Group=icsadmin
+WorkingDirectory=/home/icsadmin/.node-red
+Environment="NODE_OPTIONS=--max-old-space-size=512"
+ExecStart=/usr/bin/node-red --userDir /home/icsadmin/.node-red --settings /home/icsadmin/.node-red/settings.js
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

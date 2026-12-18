@@ -1,0 +1,19 @@
+Status: active
+Logging: on (medium)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp on enp0s3           ALLOW IN    Anywhere                   # SSH Mgmt only
+8080/tcp on enp0s3         ALLOW IN    Anywhere                   # OpenPLC UI Mgmt only
+502/tcp on enp0s8          ALLOW IN    10.10.50.10                # Allow SCADA VM1 Modbus TCP
+502/tcp on enp0s8          DENY IN     Anywhere                   (log) # Block unauthorized OT Modbus
+8080/tcp on enp0s8         DENY IN     Anywhere                   (log) # Block OT OpenPLC UI
+22/tcp on enp0s8           DENY IN     Anywhere                   (log) # Block OT SSH
+22/tcp (v6) on enp0s3      ALLOW IN    Anywhere (v6)              # SSH Mgmt only
+8080/tcp (v6) on enp0s3    ALLOW IN    Anywhere (v6)              # OpenPLC UI Mgmt only
+502/tcp (v6) on enp0s8     DENY IN     Anywhere (v6)              (log) # Block unauthorized OT Modbus
+8080/tcp (v6) on enp0s8    DENY IN     Anywhere (v6)              (log) # Block OT OpenPLC UI
+22/tcp (v6) on enp0s8      DENY IN     Anywhere (v6)              (log) # Block OT SSH
+

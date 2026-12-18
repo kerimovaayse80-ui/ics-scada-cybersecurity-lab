@@ -1,0 +1,14 @@
+    1   0.000000  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   172; Unit:   1, Func:   3: Read Holding Registers
+    2   0.001569  10.10.50.20 → 10.10.50.10  Modbus/TCP 91 Response: Trans:   172; Unit:   1, Func:   3: Read Holding Registers
+    4   0.146621  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   173; Unit:   1, Func:   1: Read Coils
+    5   0.148904  10.10.50.20 → 10.10.50.10  Modbus/TCP 77 Response: Trans:   173; Unit:   1, Func:   1: Read Coils
+    7   1.001715  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   174; Unit:   1, Func:   3: Read Holding Registers
+    8   1.003825  10.10.50.20 → 10.10.50.10  Modbus/TCP 91 Response: Trans:   174; Unit:   1, Func:   3: Read Holding Registers
+   10   1.149895  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   175; Unit:   1, Func:   1: Read Coils
+   11   1.151746  10.10.50.20 → 10.10.50.10  Modbus/TCP 77 Response: Trans:   175; Unit:   1, Func:   1: Read Coils
+   13   2.003714  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   176; Unit:   1, Func:   3: Read Holding Registers
+   14   2.006665  10.10.50.20 → 10.10.50.10  Modbus/TCP 91 Response: Trans:   176; Unit:   1, Func:   3: Read Holding Registers
+   16   2.151631  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   177; Unit:   1, Func:   1: Read Coils
+   17   2.157475  10.10.50.20 → 10.10.50.10  Modbus/TCP 77 Response: Trans:   177; Unit:   1, Func:   1: Read Coils
+   19   3.006110  10.10.50.10 → 10.10.50.20  Modbus/TCP 78    Query: Trans:   178; Unit:   1, Func:   3: Read Holding Registers
+   20   3.008605  10.10.50.20 → 10.10.50.10  Modbus/TCP 91 Response: Trans:   178; Unit:   1, Func:   3: Read Holding Registers

@@ -1,0 +1,54 @@
+{
+  "phase": "baseline",
+  "timestamp_utc": "2026-12-15T16:23:54.363053+00:00",
+  "source_host": "ics-kali-vm (10.10.50.30)",
+  "checks": {
+    "plc_modbus_502_tcp": {
+      "reachable": true,
+      "latency_ms": 7.4,
+      "detail": "TCP handshake succeeded"
+    },
+    "plc_modbus_502_read": {
+      "accessible": true,
+      "detail": "UNAUTHENTICATED Modbus TCP read succeeded (baseline exposure)",
+      "snapshot": {
+        "temp_c": 65.0,
+        "press_kpa": 211.0,
+        "motor_rpm": 2409,
+        "system_state": 1,
+        "temp_setpoint_c": 65.0,
+        "press_limit_kpa": 220.0,
+        "fan_speed_pct": 70,
+        "heartbeat": 3011,
+        "motor_running": true,
+        "cooling_fan_on": true,
+        "alarm_emergency": false
+      }
+    },
+    "plc_openplc_ui_8080": {
+      "reachable": true,
+      "status_code": 200,
+      "detail": "HTTP 200 (unauthenticated access)"
+    },
+    "scada_nodered_1880_ui": {
+      "reachable": true,
+      "status_code": 200,
+      "detail": "HTTP 200 (unauthenticated access)"
+    },
+    "scada_nodered_1880_api": {
+      "reachable": true,
+      "status_code": 200,
+      "detail": "HTTP 200 (unauthenticated access)"
+    },
+    "plc_ssh_22_ot": {
+      "reachable": true,
+      "latency_ms": 2.8,
+      "detail": "TCP handshake succeeded"
+    },
+    "scada_ssh_22_ot": {
+      "reachable": true,
+      "latency_ms": 2.4,
+      "detail": "TCP handshake succeeded"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+[Match]
+MACAddress=08:00:27:cc:30:02
+[Network]
+Address=10.10.50.30/24

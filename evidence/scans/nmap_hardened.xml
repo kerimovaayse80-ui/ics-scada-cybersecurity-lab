@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.991 scan initiated Tue Dec 15 16:29:24 2026 as: /usr/lib/nmap/nmap -sT -sV -Pn -p 22,443,502,1880,8080 -&#45;script modbus-discover -&#45;max-retries 2 -&#45;host-timeout 45s -oN /home/icsadmin/ics_audit/scans/nmap_hardened.txt -oX /home/icsadmin/ics_audit/scans/nmap_hardened.xml 10.10.50.10 10.10.50.20 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -sT -sV -Pn -p 22,443,502,1880,8080 -&#45;script modbus-discover -&#45;max-retries 2 -&#45;host-timeout 45s -oN /home/icsadmin/ics_audit/scans/nmap_hardened.txt -oX /home/icsadmin/ics_audit/scans/nmap_hardened.xml 10.10.50.10 10.10.50.20" start="1797352164" startstr="Tue Dec 15 16:29:24 2026" version="7.991" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="5" services="22,443,502,1880,8080"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1797352169" endtime="1797352172"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.10.50.10" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="22"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="ssh" method="table" conf="3"/></port>
+<port protocol="tcp" portid="443"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="https" method="table" conf="3"/></port>
+<port protocol="tcp" portid="502"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="mbap" method="table" conf="3"/></port>
+<port protocol="tcp" portid="1880"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="vsat-control" method="table" conf="3"/></port>
+<port protocol="tcp" portid="8080"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="http-proxy" method="table" conf="3"/></port>
+</ports>
+</host>
+<host starttime="1797352169" endtime="1797352172"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.10.50.20" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="22"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="ssh" method="table" conf="3"/></port>
+<port protocol="tcp" portid="443"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="https" method="table" conf="3"/></port>
+<port protocol="tcp" portid="502"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="mbap" method="table" conf="3"/></port>
+<port protocol="tcp" portid="1880"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="vsat-control" method="table" conf="3"/></port>
+<port protocol="tcp" portid="8080"><state state="filtered" reason="no-response" reason_ttl="0"/><service name="http-proxy" method="table" conf="3"/></port>
+</ports>
+</host>
+<runstats><finished time="1797352172" timestr="Tue Dec 15 16:29:32 2026" summary="Nmap done at Tue Dec 15 16:29:32 2026; 2 IP addresses (2 hosts up) scanned in 8.13 seconds" elapsed="8.13" exit="success"/><hosts up="2" down="0" total="2"/>
+</runstats>
+</nmaprun>
